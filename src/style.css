@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dur-s: 0.4s;
+  --dur-m: 0.65s;
+  --dur-l: 1.15s;
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --surface-obsidian: #1a2420;
+  --surface-sand: #e4ece6;
+  --ink-light: #f2ede4;
+  --ink-dark: #1a1815;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-sand);
+    color: var(--ink-dark);
+    font-family: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* 全螢幕電影微顆粒噪點遮罩 */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(242, 237, 228, 0.7) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* CSS 線性漸層幕簾遮罩（參考 sondaven.com Preloader & Menu） */
+.mask-curtain {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 46%,
+    rgba(0, 0, 0, 0) 56%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 46%,
+    rgba(0, 0, 0, 0) 56%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-size: 100% 240%;
+  mask-size: 100% 240%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0% var(--mask-y, 0%);
+  mask-position: 0% var(--mask-y, 0%);
+}
+
+/* 邊緣漸層淡出無限跑馬燈 */
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+}
+
+@keyframes monterraMarquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: monterraMarquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* 精緻懸停底線展開動畫（置於 components 層，避免覆寫 Tailwind hidden 等工具類） */
+@layer components {
+  .editorial-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .editorial-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--dur-s) var(--ease-in-out);
+  }
+
+  .editorial-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Sondaven 靈感變形膠囊按鈕：Hover 時底層外擴 4px 並從圓角收斂為銳利建築直角 */
+  .btn-morph {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    isolation: isolate;
+    padding: 0.9rem 2rem;
+    font-family: 'Michroma', 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .btn-morph::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 9999px;
+    background-color: currentColor;
+    opacity: 0.14;
+    border: 1px solid currentColor;
+    transition:
+      inset 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+      border-radius 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+      opacity 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .btn-morph:hover::before {
+    inset: -4px;
+    border-radius: 0px;
+    opacity: 0.22;
+  }
+
+  .btn-morph-solid {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    isolation: isolate;
+    padding: 0.95rem 2.15rem;
+    font-family: 'Michroma', 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .btn-morph-solid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 9999px;
+    background-color: var(--btn-bg, #dce6df);
+    transition:
+      inset 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+      border-radius 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .btn-morph-solid:hover::before {
+    inset: -4px;
+    border-radius: 0px;
+  }
+
+  /* 156px 磁吸細圓圈按鈕 */
+  .btn-magnetic-ring {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 9.5rem;
+    height: 9.5rem;
+    border-radius: 9999px;
+    border: 1px solid currentColor;
+    font-family: 'Michroma', 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+    font-size: 0.65rem;
+    line-height: 1.55;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition:
+      transform 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+      background-color 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+      color 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  /* 圓形箭頭反色填滿按鈕 */
+  .btn-circle-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    border: 1px solid currentColor;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .btn-circle-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 9999px;
+    background-color: currentColor;
+    transform: scale(0);
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .btn-circle-icon:hover::before {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
