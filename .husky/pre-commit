@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "🔍 [pre-commit] 執行 brand-website i18n、紅線、ESLint 與 TypeScript 檢查..."
+npm run verify:i18n && npm run verify:guardrails && npm run lint && npm run type-check
